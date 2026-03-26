@@ -1,0 +1,85 @@
+Скрипт проведения аудита
+начало аудита  Thu Mar 26 04:16:19 PM MSK 2026
+================================
+
+Системная информация
+================================
+Имя хоста: Vlad-PC
+Операционная система: Debian GNU/Linux 13 (trixie)
+Версия ядра: 6.12.74+deb13+1-amd64
+Время работы: up 11 minutes (since 2026-03-26 16:05:06)
+Время последнего обновления системы: 026-03-19  13:49:07
+Модель ЦПУ: 
+Ядра ЦПУ: 2
+Общая память: 3.8Gi
+Общее дисковое простравнство: 38G
+Публичный IP: 
+Load Average: 0.30, 0.58, 0.46
+
+
+Security Audit Results
+================================
+
+System Uptime Information:
+Current uptime: up 11 minutes
+System up since: 2026-03-26 16:05:06
+
+[PASS] System Restart - Перезагрузка не требуется
+
+[FAIL] SSH Root Login - Разрешен вход с правами суперпользователя через SSH - это представляет угрозу безопасности. Отключите его в /etc/ssh/sshd_config
+
+[FAIL] SSH Password Auth - Логин по паролю включен для SSH - рассмотрите возможность использования аутентификации только на основе ключа
+
+[WARN] SSH Port - Используется порт по умолчанию 22 - рассмотрите возможность перехода на нестандартный порт
+
+[FAIL] Firewall Status (nftables) - правила nftables не найдены - сисетема может быть уязвима
+
+[FAIL] Unattended Upgrades - Автоматические обновления безопасности не установленны - в системе отстутвуют важные обновления
+
+[FAIL] Intrusion Prevention - Сисетема предотвращения вторжнения (Fail2ban или CrowdSec) не установлена
+
+[WARN] Auth Log - Log файл /var/log/auth.log не найден или нечитаем. Предпологается, что 0 попыток входа закончились неудачей
+
+[PASS] Failed Logins - Только 0 неудачных попыток входа обнаружено
+
+[FAIL] System Updates - 1 доступны обновления безопасности - сисетема может быть уязвима к неизвестным эксплойтам
+
+[WARN] Running Services - 25 сервисов зпуещно - увеличена поверность атаки
+
+accounts-daemon.service        running
+avahi-daemon.service           running
+colord.service                 running
+cron.service                   running
+cups-browsed.service           running
+cups.service                   running
+dbus.service                   running
+gdm.service                    running
+low-memory-monitor.service     running
+ModemManager.service           running
+NetworkManager.service         running
+open-vm-tools.service          running
+polkit.service                 running
+power-profiles-daemon.service  running
+rtkit-daemon.service           running
+switcheroo-control.service     running
+systemd-journald.service       running
+systemd-logind.service         running
+systemd-timesyncd.service      running
+systemd-udevd.service          running
+udisks2.service                running
+upower.service                 running
+user@1000.service              running
+vgauth.service                 running
+wpa_supplicant.service         running
+[WARN] Port Security - Рекомендуется пересмотр (Total: 3, Public: 3 accessible ports): 631,1716,36481
+
+[PASS] Disk Usage - На диске достаточно свобочного места (23% используется - используется: 7.8G из 38G, Доступно: 28G)
+
+[WARN] Memory Usage - Повышенное загрузка ОЗУ (54% используется - используется: 2.1Gi из 3.8Gi, Доступно: 1.7Gi)
+
+[PASS] CPU Usage - Нормальное ипользование ЦП (17% используется, Простаивает: 77%, Загрузка ЦП: 0.30, Ядра ЦП 2)
+
+[FAIL] Sudo Logging - Команды Sudo не регистрируются в журнале, что снижает возможности аудита
+
+[FAIL] Password Policy - Политика слабых паролей - пароли могут быть слишком простыми
+
